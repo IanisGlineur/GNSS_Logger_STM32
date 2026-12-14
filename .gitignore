@@ -1,0 +1,26 @@
+# Build
+build/
+build-*/
+cmake-build-*/
+*.o
+*.obj
+*.a
+*.elf
+*.bin
+*.hex
+*.map
+
+# Coverage and reports
+*.gcda
+*.gcno
+*.gcov
+coverage/
+docs/doxygen/
+
+# Editors and OS
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
