@@ -33,7 +33,6 @@ Chaque décision structurante fait l'objet d'une fiche courte : contexte, décis
 - **Contexte** : le même code doit tourner sur PC, sous Renode et sur carte (N6, N7).
 - **Décision** : chaque port est un en-tête de fonctions ; CMake lie `platform/stm32f4` ou `platform/host` selon la cible.
 - **Conséquences** : aucun surcoût à l'exécution, pas de pointeurs de fonctions (plus proche de l'esprit MISRA). Une seule implémentation par binaire.
-- **Alternative écartée** : tables de pointeurs de fonctions (souplesse inutile ici).
 
 ### ADR-003 : réception par DMA circulaire et interruption IDLE
 
@@ -79,9 +78,8 @@ Chaque décision structurante fait l'objet d'une fiche courte : contexte, décis
 - **Décision** : plan mémoire de la Flash (cf. 8.1) ; configuration en double copie A/B avec CRC ; journal dans une zone dédiée, sans écrasement en v1 ; aucun effacement pendant l'acquisition (cf. 7.4).
 - **Stratégie du journal** : quand le journal est plein, l'enregistrement s'arrête et l'état est signalé. L'acquisition, le calcul de qualité et la CLI continuent de fonctionner. Le journal est effacé sur commande, après récupération des données par `dump`.
 - **Conséquences** : pas de composant externe (coût zéro, émulable). Zéro perte de flux (F1 respectée). Capacité du journal limitée (cf. 8.3).
-- **Alternatives écartées pour la v1** : journal circulaire avec une courte perte de flux à chaque effacement (contraire à F1) ; journal circulaire sans perte, avec la chaîne d'acquisition exécutée en RAM pendant l'effacement (coût en RAM incompatible avec N1, non vérifiable sous Renode).
 - **Évolution envisagée (hors v1)** : écriture de fichiers CSV sur une mémoire externe, destinés à être importés dans une base de données. Un fichier serait effacé de la mémoire externe une fois sa présence confirmée dans la base.
-- **Alternative écartée pour l'instant** : configuration dans les petits secteurs de 16 Ko (1 et 2). Cela imposerait de découper le programme autour d'eux dans le script d'édition de liens, pour un gain de place inutile sur 1 Mo.
+
 
 ### ADR-009 : carte cible STM32F4 Discovery
 
