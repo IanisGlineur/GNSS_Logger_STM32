@@ -69,6 +69,6 @@ Le projet a deux objectifs :
 
 Les durées sont indicatives et pourront être ajustées.
 
-## 10. Et après ?
+## 8. Et après ?
 
-Une **version 2** ajoutera la transmission des positions par radio longue portée et basse consommation (LPWAN). Cette évolution est hors du périmètre de la version 1.0.
+Une **version 2** ajoutera la transmission des positions par radio longue portée et basse consommation (LPWAN).
