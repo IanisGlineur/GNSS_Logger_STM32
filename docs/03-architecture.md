@@ -146,8 +146,6 @@ flowchart LR
     ST --> QUAL["quality"]
 ```
 
-Les modules `framer`, `nmea` et `ubx` incrémentent aussi les compteurs du module `stats` (non représenté).
-
 #### Vue 3 : modules applicatifs et ports utilisés
 
 ```mermaid
@@ -199,11 +197,8 @@ GNSS_Logger_STM32/
 | `config` | Structure de configuration, valeurs par défaut, validation des plages, sérialisation avec CRC. | F8 |
 | `stats` | Compteurs : trames valides, checksum faux, trames tronquées, champs invalides, trames inconnues, débordements de réception, satellites ignorés. | F4 |
 
-Remarque sur les sources de données : NAV-PVT fournit le PDOP mais **pas le HDOP**. Le HDOP vient de GGA ou GSA ; s'il est requis en mode UBX seul, il faudra ajouter NAV-DOP (hors minimum F3).
-
-**Politique de fusion NMEA / UBX (acceptée)**. Un récepteur u-blox peut émettre à la fois des trames NMEA et UBX pour une même époque.
+**Politique de fusion NMEA / UBX**. Un récepteur u-blox peut émettre à la fois des trames NMEA et UBX pour une même époque.
 - Par défaut, la dernière solution valide reçue l'emporte, champ par champ, et la source est mémorisée.
-- Un mode **priorité stricte UBX** est prévu comme option de configuration (cf. 8.2) : les données NMEA ne sont alors utilisées que si aucune trame UBX valide n'a été reçue depuis un délai donné.
 
 ### 4.2 Application
 
@@ -250,7 +245,6 @@ flowchart LR
 
 - Le DMA écrit en continu dans un buffer circulaire en RAM, sans intervention du processeur.
 - La position d'écriture se déduit du compteur DMA (`taille - NDTR`). La boucle principale lit de sa position de lecture jusqu'à la position d'écriture.
-- Les interruptions **demi-transfert**, **transfert complet** et **ligne inactive (IDLE)** ne font que mémoriser l'instant (pour N2) et, pour le transfert complet, incrémenter un compteur de tours. Ce compteur permet de détecter un débordement (le DMA a fait un tour de plus que le lecteur).
 
 ### 5.3 Dimensionnement
 
@@ -323,7 +317,7 @@ Critère d'acceptation associé : coupure de 5 s, alerte levée puis reprise aut
 
 ### 7.3 Watchdog (F9)
 
-- Watchdog indépendant (IWDG), délai de l'ordre de 1 s (accepté).
+- Watchdog indépendant (IWDG), délai de l'ordre de 1 s.
 - Il n'est rafraîchi que si la boucle principale a fait au moins une itération complète. Un blocage dans une tâche provoque un reset.
 - Au démarrage, la cause du reset (watchdog, logiciel, alimentation) est lue, mémorisée dans une variable en RAM non initialisée par le démarrage, puis affichée par `status`.
 
@@ -337,13 +331,13 @@ Complémentarité : le `supervisor` traite les problèmes extérieurs (flux abse
 
 **Effet sur l'acquisition** : la réception matérielle (UART + DMA vers la RAM) ne dépend pas de la Flash et continue. En revanche, le traitement (code exécuté depuis la Flash) est suspendu. Le buffer DMA de 1 Ko se remplit en ≈ 170 ms : au-delà, les données sont perdues.
 
-Choix **acceptés** (ADR-008) :
+Choix(ADR-008) :
 - Aucun effacement pendant l'acquisition. Le journal est effacé par commande explicite.
 - Journal plein : l'enregistrement s'arrête et l'état est signalé (pas d'écrasement circulaire en v1). Le reste du firmware continue de fonctionner.
 - Configuration : écriture uniquement sur commande `config save` ; la perte de flux pendant cette opération est acceptée et documentée.
 - Le délai du watchdog doit dépasser la durée d'effacement, ou l'effacement doit se faire depuis du code en RAM avec rafraîchissement. À trancher au jalon J3.
 
-Renode ne modélise pas fidèlement ces durées : ce point sera vérifié par analyse et, si possible, sur carte.
+Renode ne modélise pas fidèlement ces durées : ce point sera vérifié, si possible, sur carte.
 
 ## 8. Stockage
 
@@ -372,7 +366,7 @@ Ce qui n'est **pas** stocké en Flash, et donc perdu à la coupure d'alimentatio
 
 ### 8.3 Enregistrements (F6)
 
-Format binaire **accepté** (28 octets, multiple de 4 pour la programmation Flash) :
+Format binaire (28 octets, multiple de 4 pour la programmation Flash) :
 
 | Champ | Type | Unité |
 |---|---|---|
