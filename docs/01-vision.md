@@ -54,34 +54,7 @@ Le projet a deux objectifs :
 5. **Traçable** : chaque besoin est relié à un test.
 6. **Honnête sur les limites** : la simulation rejoue des données GNSS enregistrées. Elle ne reproduit pas un vrai signal satellite, et le projet le dit clairement.
 
-## 7. Ce qui est inclus, et ce qui ne l'est pas
-
-**Inclus dans la version 1.0 :**
-- réception des messages GNSS sans perte ;
-- vérification et décodage des messages (formats NMEA et UBX) ;
-- évaluation de la qualité de la position ;
-- enregistrement des positions et export dans un format lisible par un tableur ;
-- commandes de pilotage par liaison série ;
-- réglages conservés après un redémarrage ;
-- redémarrage automatique en cas de problème.
-
-**Exclu :**
-- le calcul de la position lui-même, déjà fait par le récepteur GNSS ;
-- les techniques de précision centimétrique (RTK) ;
-- toute interface graphique ;
-- la transmission radio des positions : prévue pour une version 2.
-
-Le détail se trouve dans le [cahier des charges](02-exigences.md).
-
-## 8. Comment saura-t-on que le projet est réussi ?
-
-- Les tests automatiques passent sur la version principale du projet.
-- À chaque modification, on publie la place occupée en mémoire, la part du code testée et les résultats des tests.
-- Chaque besoin du cahier des charges est relié à au moins un test.
-- Une démonstration se lance en une seule commande et est décrite dans la page d'accueil du projet.
-- Une version 1.0 est publiée, avec une documentation complète.
-
-## 9. Étapes prévues
+## 7. Étapes prévues
 
 | Étape | Contenu | Durée indicative |
 |---|---|---|
