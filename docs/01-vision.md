@@ -45,7 +45,7 @@ Le projet a deux objectifs :
 - Qualité logicielle : analyse automatique du code, aucun avertissement toléré, part du code testée mesurée
 - Industrialisation : construction automatique, documentation et traçabilité
 
-## 6. Nos principes
+## 6. Principes
 
 1. **Gratuit** : uniquement des outils libres, aucun achat obligatoire.
 2. **Reproductible** : une seule commande pour construire et tester.
