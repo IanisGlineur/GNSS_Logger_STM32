@@ -73,7 +73,7 @@ L'ensemble fonctionne **sans matériel**, grâce à l'émulation Renode et à de
 
 ## 6. Livrables
 
-- Dépôt GitHub avec une CI verte
+- Dépôt GitHub avec une CI
 - Dossier `docs/` : vision, exigences, architecture, validation
 - Matrice de traçabilité exigences ↔ tests
 - README avec démonstration
